@@ -115,6 +115,26 @@ public class FastGenericSerializerGeneratorTest {
     Assert.assertEquals(ByteBuffer.wrap(new byte[]{0x01, 0x02}), record.get("testBytesUnion"));
   }
 
+  @Test(groups = {"serializationTest"})
+  public void shouldWriteRecordWithVeryLongSchemaName() {
+    // A record name this long used to make the generated source file name exceed the filesystem limit (#579)
+    StringBuilder name = new StringBuilder("VeryLongRecordName");
+    while (name.length() < 400) {
+      name.append("_AND_AnotherRecord");
+    }
+    Schema recordSchema = createRecord(name.toString(), createField("testInt", Schema.create(Schema.Type.INT)));
+
+    GenericData.Record builder = new GenericData.Record(recordSchema);
+    builder.put("testInt", 7);
+    GenericRecord record = decodeRecord(recordSchema, dataAsBinaryDecoder(builder));
+    Assert.assertEquals(7, record.get("testInt"));
+
+    String serializerName = FastSerializerGenerator.getClassName(recordSchema, "Generic");
+    String deserializerName = FastDeserializerGeneratorBase.getClassName(recordSchema, recordSchema, "Generic");
+    Assert.assertTrue(serializerName.length() < 200, serializerName);
+    Assert.assertTrue(deserializerName.length() < 200, deserializerName);
+  }
+
   public GenericData.Fixed newFixed(Schema fixedSchema, byte[] bytes) {
     GenericData.Fixed fixed = new GenericData.Fixed(fixedSchema);
     fixed.bytes(bytes);

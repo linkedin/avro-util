@@ -59,7 +59,7 @@ public class FastSerializerGenerator<T, U extends GenericData> extends FastSerde
 
   public static String getClassName(Schema schema, String description) {
     int schemaId = Math.abs(Utils.getSchemaFingerprint(schema));
-    String typeName = SchemaAssistant.getTypeName(schema);
+    String typeName = limitTypeNameLength(SchemaAssistant.getTypeName(schema));
     return typeName + SEP + description + "Serializer" + SEP + schemaId;
   }
 
