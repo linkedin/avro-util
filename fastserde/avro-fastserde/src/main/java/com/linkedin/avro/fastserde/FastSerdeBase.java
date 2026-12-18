@@ -40,7 +40,21 @@ import static com.linkedin.avro.fastserde.Utils.*;
 public abstract class FastSerdeBase<T extends GenericData> {
   private static final Logger LOGGER = LoggerFactory.getLogger(FastSerdeBase.class);
   protected static final String SEP = "_";
+  /**
+   * Longest type name used in a generated class name. Most filesystems limit a file name to 255 bytes, and the
+   * generated source file is named after the class, so a very long schema name used to make code generation fail
+   * with "File name too long". The schema fingerprints in the class name keep it unique when the name is shortened.
+   */
+  static final int MAX_TYPE_NAME_LENGTH = 128;
   public static final String GENERATED_PACKAGE_NAME_PREFIX = "com.linkedin.avro.fastserde.generated.";
+
+  /**
+   * Shortens a type name so that the generated class name, and so its source file name, stays within filesystem
+   * limits. Type names are built from Avro names, which are ASCII, so length in chars is length in bytes.
+   */
+  protected static String limitTypeNameLength(String typeName) {
+    return typeName.length() <= MAX_TYPE_NAME_LENGTH ? typeName : typeName.substring(0, MAX_TYPE_NAME_LENGTH);
+  }
 
   private final Set<String> injectedSchemaFieldNames = new HashSet<>();
   private final Set<String> injectedConversionFieldNames = new HashSet<>();

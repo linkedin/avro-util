@@ -40,7 +40,7 @@ public abstract class FastDeserializerGeneratorBase<T, U extends GenericData> ex
   public static String getClassName(Schema writerSchema, Schema readerSchema, String description) {
     int writerSchemaId = Math.abs(Utils.getSchemaFingerprint(writerSchema));
     int readerSchemaId = Math.abs(Utils.getSchemaFingerprint(readerSchema));
-    String typeName = SchemaAssistant.getTypeName(readerSchema);
+    String typeName = limitTypeNameLength(SchemaAssistant.getTypeName(readerSchema));
     return typeName + SEP + description + "Deserializer" + SEP + writerSchemaId + SEP + readerSchemaId;
   }
 
