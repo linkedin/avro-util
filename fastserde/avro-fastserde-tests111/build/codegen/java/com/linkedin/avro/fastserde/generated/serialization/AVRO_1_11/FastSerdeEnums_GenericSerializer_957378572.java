@@ -25,6 +25,9 @@ public class FastSerdeEnums_GenericSerializer_957378572
     public void serializeFastSerdeEnums0(IndexedRecord data, Encoder encoder, DatumWriterCustomization customization)
         throws IOException
     {
+        if (data.get(0) == null) {
+            throw new NullPointerException("null value for (non-nullable) enum field 'enumField' of record com.linkedin.avro.fastserde.generated.avro.FastSerdeEnums");
+        }
         int valueToWrite0;
         Object enumValue0 = data.get(0);
         if (enumValue0 instanceof Enum) {

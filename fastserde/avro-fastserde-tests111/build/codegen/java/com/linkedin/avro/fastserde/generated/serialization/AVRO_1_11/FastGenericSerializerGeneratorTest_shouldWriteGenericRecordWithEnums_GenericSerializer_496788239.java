@@ -24,6 +24,9 @@ public class FastGenericSerializerGeneratorTest_shouldWriteGenericRecordWithEnum
     public void serializeFastGenericSerializerGeneratorTest_shouldWriteGenericRecordWithEnums0(IndexedRecord data, Encoder encoder, DatumWriterCustomization customization)
         throws IOException
     {
+        if (data.get(0) == null) {
+            throw new NullPointerException("null value for (non-nullable) enum field 'testEnum' of record FastGenericSerializerGeneratorTest_shouldWriteGenericRecordWithEnums");
+        }
         int valueToWrite0;
         Object enumValue0 = data.get(0);
         if (enumValue0 instanceof Enum) {

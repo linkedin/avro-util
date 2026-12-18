@@ -25,6 +25,9 @@ public class FastStringableTest_javaStringPropertyInReaderSchemaTest_GenericSeri
     public void serializeFastStringableTest_javaStringPropertyInReaderSchemaTest0(IndexedRecord data, Encoder encoder, DatumWriterCustomization customization)
         throws IOException
     {
+        if (data.get(0) == null) {
+            throw new NullPointerException("null value for (non-nullable) string field 'testString' of record FastStringableTest_javaStringPropertyInReaderSchemaTest");
+        }
         if (((CharSequence) data.get(0)) instanceof Utf8) {
             (encoder).writeString(((Utf8)((CharSequence) data.get(0))));
         } else {
