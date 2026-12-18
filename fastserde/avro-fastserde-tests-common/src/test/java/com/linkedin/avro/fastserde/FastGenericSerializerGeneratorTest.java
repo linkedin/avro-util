@@ -115,6 +115,26 @@ public class FastGenericSerializerGeneratorTest {
     Assert.assertEquals(ByteBuffer.wrap(new byte[]{0x01, 0x02}), record.get("testBytesUnion"));
   }
 
+  @Test(groups = {"serializationTest"})
+  public void shouldNameTheFieldWhenNonNullableFieldIsNull() {
+    Schema recordSchema = createRecord(
+        createField("testInt", Schema.create(Schema.Type.INT)),
+        createField("testString", Schema.create(Schema.Type.STRING)));
+
+    GenericData.Record builder = new GenericData.Record(recordSchema);
+    builder.put("testInt", 1);
+    // testString is left null although its schema doesn't allow null
+
+    try {
+      dataAsBinaryDecoder(builder);
+      Assert.fail("Expected serialization to fail");
+    } catch (RuntimeException e) {
+      Throwable cause = e.getCause();
+      Assert.assertTrue(cause instanceof NullPointerException, "Expected an NPE, got " + cause);
+      Assert.assertTrue(cause.getMessage().contains("'testString'"), cause.getMessage());
+    }
+  }
+
   public GenericData.Fixed newFixed(Schema fixedSchema, byte[] bytes) {
     GenericData.Fixed fixed = new GenericData.Fixed(fixedSchema);
     fixed.bytes(bytes);

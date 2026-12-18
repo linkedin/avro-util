@@ -185,6 +185,14 @@ public class FastSerializerGenerator<T, U extends GenericData> extends FastSerde
         JVar containerVar = popMethodBody.decl(fieldClass, getUniqueName(field.name()), JExpr.cast(fieldClass, fieldValueGetter));
         processComplexType(fieldSchema, containerVar, popMethodBody, customizationSupplier);
       } else {
+        if (fieldSchema.getType() != Schema.Type.NULL) {
+          // Without this check, a null value fails deeper in the generated code with an NPE that doesn't say
+          // which field was null. Still throw an NPE, like vanilla Avro, but name the field.
+          popMethodBody._if(fieldValueGetter.eq(JExpr._null()))._then()._throw(
+              JExpr._new(codeModel.ref(NullPointerException.class))
+                  .arg(JExpr.lit("null value for (non-nullable) " + fieldSchema.getType().name().toLowerCase(java.util.Locale.ROOT) + " field '"
+                      + field.name() + "' of record " + recordSchema.getFullName())));
+        }
         processSimpleType(fieldSchema, fieldValueGetter, popMethodBody);
       }
     }

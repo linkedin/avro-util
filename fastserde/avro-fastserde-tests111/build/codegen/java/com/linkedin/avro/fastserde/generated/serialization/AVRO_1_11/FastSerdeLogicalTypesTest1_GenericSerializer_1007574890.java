@@ -237,6 +237,9 @@ public class FastSerdeLogicalTypesTest1_GenericSerializer_1007574890
                 (encoder).writeInt(((Integer) convertedValue11));
             }
         }
+        if (data.get(6) == null) {
+            throw new NullPointerException("null value for (non-nullable) string field 'uuidField' of record com.linkedin.avro.fastserde.generated.avro.FastSerdeLogicalTypesTest1");
+        }
         Object convertedValue12 = data.get(6);
         convertedValue12 = Conversions.convertToRawType(convertedValue12, this.logicalTypeSchema__1245572876, this.logicalTypeSchema__1245572876 .getLogicalType(), this.conversion_uuid);
         if (((CharSequence) convertedValue12) instanceof Utf8) {
@@ -250,9 +253,15 @@ public class FastSerdeLogicalTypesTest1_GenericSerializer_1007574890
     private void serialize_FastSerdeLogicalTypesTest13(IndexedRecord data, Encoder encoder, DatumWriterCustomization customization)
         throws IOException
     {
+        if (data.get(7) == null) {
+            throw new NullPointerException("null value for (non-nullable) long field 'timestampMillisField' of record com.linkedin.avro.fastserde.generated.avro.FastSerdeLogicalTypesTest1");
+        }
         Object convertedValue13 = data.get(7);
         convertedValue13 = Conversions.convertToRawType(convertedValue13, this.logicalTypeSchema_1074306973, this.logicalTypeSchema_1074306973 .getLogicalType(), this.conversion_timestamp_millis);
         (encoder).writeLong(((Long) convertedValue13));
+        if (data.get(8) == null) {
+            throw new NullPointerException("null value for (non-nullable) long field 'timestampMicrosField' of record com.linkedin.avro.fastserde.generated.avro.FastSerdeLogicalTypesTest1");
+        }
         Object convertedValue14 = data.get(8);
         convertedValue14 = Conversions.convertToRawType(convertedValue14, this.logicalTypeSchema__1252781617, this.logicalTypeSchema__1252781617 .getLogicalType(), this.conversion_timestamp_micros);
         (encoder).writeLong(((Long) convertedValue14));
@@ -262,9 +271,15 @@ public class FastSerdeLogicalTypesTest1_GenericSerializer_1007574890
     private void serialize_FastSerdeLogicalTypesTest14(IndexedRecord data, Encoder encoder, DatumWriterCustomization customization)
         throws IOException
     {
+        if (data.get(9) == null) {
+            throw new NullPointerException("null value for (non-nullable) int field 'timeMillisField' of record com.linkedin.avro.fastserde.generated.avro.FastSerdeLogicalTypesTest1");
+        }
         Object convertedValue15 = data.get(9);
         convertedValue15 = Conversions.convertToRawType(convertedValue15, this.logicalTypeSchema__419105534, this.logicalTypeSchema__419105534 .getLogicalType(), this.conversion_time_millis);
         (encoder).writeInt(((Integer) convertedValue15));
+        if (data.get(10) == null) {
+            throw new NullPointerException("null value for (non-nullable) long field 'timeMicrosField' of record com.linkedin.avro.fastserde.generated.avro.FastSerdeLogicalTypesTest1");
+        }
         Object convertedValue16 = data.get(10);
         convertedValue16 = Conversions.convertToRawType(convertedValue16, this.logicalTypeSchema__1515894331, this.logicalTypeSchema__1515894331 .getLogicalType(), this.conversion_time_micros);
         (encoder).writeLong(((Long) convertedValue16));
@@ -274,6 +289,9 @@ public class FastSerdeLogicalTypesTest1_GenericSerializer_1007574890
     private void serialize_FastSerdeLogicalTypesTest15(IndexedRecord data, Encoder encoder, DatumWriterCustomization customization)
         throws IOException
     {
+        if (data.get(11) == null) {
+            throw new NullPointerException("null value for (non-nullable) int field 'dateField' of record com.linkedin.avro.fastserde.generated.avro.FastSerdeLogicalTypesTest1");
+        }
         Object convertedValue17 = data.get(11);
         convertedValue17 = Conversions.convertToRawType(convertedValue17, this.logicalTypeSchema__59052268, this.logicalTypeSchema__59052268 .getLogicalType(), this.conversion_date);
         (encoder).writeInt(((Integer) convertedValue17));
@@ -285,6 +303,9 @@ public class FastSerdeLogicalTypesTest1_GenericSerializer_1007574890
     public void serializeLocalTimestampRecord0(IndexedRecord data, Encoder encoder, DatumWriterCustomization customization)
         throws IOException
     {
+        if (data.get(0) == null) {
+            throw new NullPointerException("null value for (non-nullable) long field 'nestedTimestamp' of record com.linkedin.avro.fastserde.generated.avro.LocalTimestampRecord");
+        }
         Object convertedValue18 = data.get(0);
         convertedValue18 = Conversions.convertToRawType(convertedValue18, this.logicalTypeSchema__250645780, this.logicalTypeSchema__250645780 .getLogicalType(), this.conversion_local_timestamp_millis);
         (encoder).writeLong(((Long) convertedValue18));

@@ -24,6 +24,9 @@ public class FastGenericSerializerGeneratorTest_shouldWriteGenericRecordWithFixe
     public void serializeFastGenericSerializerGeneratorTest_shouldWriteGenericRecordWithFixed0(IndexedRecord data, Encoder encoder, DatumWriterCustomization customization)
         throws IOException
     {
+        if (data.get(0) == null) {
+            throw new NullPointerException("null value for (non-nullable) fixed field 'testFixed' of record FastGenericSerializerGeneratorTest_shouldWriteGenericRecordWithFixed");
+        }
         (encoder).writeFixed(((GenericFixed) data.get(0)).bytes());
         serialize_FastGenericSerializerGeneratorTest_shouldWriteGenericRecordWithFixed0(data, (encoder), (customization));
         serialize_FastGenericSerializerGeneratorTest_shouldWriteGenericRecordWithFixed1(data, (encoder), (customization));

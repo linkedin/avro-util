@@ -23,6 +23,9 @@ public class FastSerdeLogicalTypesUndefined_GenericSerializer_1982763418
     public void serializeFastSerdeLogicalTypesUndefined0(IndexedRecord data, Encoder encoder, DatumWriterCustomization customization)
         throws IOException
     {
+        if (data.get(0) == null) {
+            throw new NullPointerException("null value for (non-nullable) int field 'timeMillisField' of record com.linkedin.avro.fastserde.generated.avro.FastSerdeLogicalTypesUndefined");
+        }
         (encoder).writeInt(((Integer) data.get(0)));
         serialize_FastSerdeLogicalTypesUndefined0(data, (encoder), (customization));
     }
@@ -31,6 +34,9 @@ public class FastSerdeLogicalTypesUndefined_GenericSerializer_1982763418
     private void serialize_FastSerdeLogicalTypesUndefined0(IndexedRecord data, Encoder encoder, DatumWriterCustomization customization)
         throws IOException
     {
+        if (data.get(1) == null) {
+            throw new NullPointerException("null value for (non-nullable) int field 'dateField' of record com.linkedin.avro.fastserde.generated.avro.FastSerdeLogicalTypesUndefined");
+        }
         (encoder).writeInt(((Integer) data.get(1)));
         List<Object> arrayOfUnionOfDateAndTimestampMillis0 = ((List<Object> ) data.get(2));
         (encoder).writeArrayStart();

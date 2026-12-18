@@ -25,6 +25,9 @@ public class FastSerdeFixed_GenericSerializer_504108934
     public void serializeFastSerdeFixed0(IndexedRecord data, Encoder encoder, DatumWriterCustomization customization)
         throws IOException
     {
+        if (data.get(0) == null) {
+            throw new NullPointerException("null value for (non-nullable) fixed field 'fixedField' of record com.linkedin.avro.fastserde.generated.avro.FastSerdeFixed");
+        }
         (encoder).writeFixed(((GenericFixed) data.get(0)).bytes());
         serialize_FastSerdeFixed0(data, (encoder), (customization));
     }

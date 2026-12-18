@@ -24,6 +24,9 @@ public class FastGenericSerializerGeneratorTest_shouldWritePrimitives_GenericSer
     public void serializeFastGenericSerializerGeneratorTest_shouldWritePrimitives0(IndexedRecord data, Encoder encoder, DatumWriterCustomization customization)
         throws IOException
     {
+        if (data.get(0) == null) {
+            throw new NullPointerException("null value for (non-nullable) int field 'testInt' of record FastGenericSerializerGeneratorTest_shouldWritePrimitives");
+        }
         (encoder).writeInt(((Integer) data.get(0)));
         serialize_FastGenericSerializerGeneratorTest_shouldWritePrimitives0(data, (encoder), (customization));
         serialize_FastGenericSerializerGeneratorTest_shouldWritePrimitives1(data, (encoder), (customization));
@@ -60,6 +63,9 @@ public class FastGenericSerializerGeneratorTest_shouldWritePrimitives_GenericSer
     private void serialize_FastGenericSerializerGeneratorTest_shouldWritePrimitives1(IndexedRecord data, Encoder encoder, DatumWriterCustomization customization)
         throws IOException
     {
+        if (data.get(3) == null) {
+            throw new NullPointerException("null value for (non-nullable) string field 'testString' of record FastGenericSerializerGeneratorTest_shouldWritePrimitives");
+        }
         if (((CharSequence) data.get(3)) instanceof Utf8) {
             (encoder).writeString(((Utf8)((CharSequence) data.get(3))));
         } else {
@@ -83,6 +89,9 @@ public class FastGenericSerializerGeneratorTest_shouldWritePrimitives_GenericSer
     private void serialize_FastGenericSerializerGeneratorTest_shouldWritePrimitives2(IndexedRecord data, Encoder encoder, DatumWriterCustomization customization)
         throws IOException
     {
+        if (data.get(5) == null) {
+            throw new NullPointerException("null value for (non-nullable) long field 'testLong' of record FastGenericSerializerGeneratorTest_shouldWritePrimitives");
+        }
         (encoder).writeLong(((Long) data.get(5)));
         Long testLongUnion0 = ((Long) data.get(6));
         if (testLongUnion0 == null) {
@@ -98,6 +107,9 @@ public class FastGenericSerializerGeneratorTest_shouldWritePrimitives_GenericSer
     private void serialize_FastGenericSerializerGeneratorTest_shouldWritePrimitives3(IndexedRecord data, Encoder encoder, DatumWriterCustomization customization)
         throws IOException
     {
+        if (data.get(7) == null) {
+            throw new NullPointerException("null value for (non-nullable) double field 'testDouble' of record FastGenericSerializerGeneratorTest_shouldWritePrimitives");
+        }
         (encoder).writeDouble(((Double) data.get(7)));
         Double testDoubleUnion0 = ((Double) data.get(8));
         if (testDoubleUnion0 == null) {
@@ -113,6 +125,9 @@ public class FastGenericSerializerGeneratorTest_shouldWritePrimitives_GenericSer
     private void serialize_FastGenericSerializerGeneratorTest_shouldWritePrimitives4(IndexedRecord data, Encoder encoder, DatumWriterCustomization customization)
         throws IOException
     {
+        if (data.get(9) == null) {
+            throw new NullPointerException("null value for (non-nullable) float field 'testFloat' of record FastGenericSerializerGeneratorTest_shouldWritePrimitives");
+        }
         (encoder).writeFloat(((Float) data.get(9)));
         Float testFloatUnion0 = ((Float) data.get(10));
         if (testFloatUnion0 == null) {
@@ -128,6 +143,9 @@ public class FastGenericSerializerGeneratorTest_shouldWritePrimitives_GenericSer
     private void serialize_FastGenericSerializerGeneratorTest_shouldWritePrimitives5(IndexedRecord data, Encoder encoder, DatumWriterCustomization customization)
         throws IOException
     {
+        if (data.get(11) == null) {
+            throw new NullPointerException("null value for (non-nullable) boolean field 'testBoolean' of record FastGenericSerializerGeneratorTest_shouldWritePrimitives");
+        }
         (encoder).writeBoolean(((Boolean) data.get(11)));
         Boolean testBooleanUnion0 = ((Boolean) data.get(12));
         if (testBooleanUnion0 == null) {
@@ -143,6 +161,9 @@ public class FastGenericSerializerGeneratorTest_shouldWritePrimitives_GenericSer
     private void serialize_FastGenericSerializerGeneratorTest_shouldWritePrimitives6(IndexedRecord data, Encoder encoder, DatumWriterCustomization customization)
         throws IOException
     {
+        if (data.get(13) == null) {
+            throw new NullPointerException("null value for (non-nullable) bytes field 'testBytes' of record FastGenericSerializerGeneratorTest_shouldWritePrimitives");
+        }
         (encoder).writeBytes(((ByteBuffer) data.get(13)));
         ByteBuffer testBytesUnion0 = ((ByteBuffer) data.get(14));
         if (testBytesUnion0 == null) {

@@ -32,6 +32,9 @@ public class StringableRecord_SpecificSerializer_842267318
     public void serializeStringableRecord0(StringableRecord data, Encoder encoder, DatumWriterCustomization customization)
         throws IOException
     {
+        if (data.get(0) == null) {
+            throw new NullPointerException("null value for (non-nullable) string field 'biginteger' of record com.linkedin.avro.fastserde.generated.avro.StringableRecord");
+        }
         (encoder).writeString(((BigInteger) data.get(0)).toString());
         serialize_StringableRecord0(data, (encoder), (customization));
         serialize_StringableRecord1(data, (encoder), (customization));
@@ -44,7 +47,13 @@ public class StringableRecord_SpecificSerializer_842267318
     private void serialize_StringableRecord0(StringableRecord data, Encoder encoder, DatumWriterCustomization customization)
         throws IOException
     {
+        if (data.get(1) == null) {
+            throw new NullPointerException("null value for (non-nullable) string field 'bigdecimal' of record com.linkedin.avro.fastserde.generated.avro.StringableRecord");
+        }
         (encoder).writeString(((BigDecimal) data.get(1)).toString());
+        if (data.get(2) == null) {
+            throw new NullPointerException("null value for (non-nullable) string field 'uri' of record com.linkedin.avro.fastserde.generated.avro.StringableRecord");
+        }
         (encoder).writeString(((URI) data.get(2)).toString());
     }
 
@@ -52,7 +61,13 @@ public class StringableRecord_SpecificSerializer_842267318
     private void serialize_StringableRecord1(StringableRecord data, Encoder encoder, DatumWriterCustomization customization)
         throws IOException
     {
+        if (data.get(3) == null) {
+            throw new NullPointerException("null value for (non-nullable) string field 'url' of record com.linkedin.avro.fastserde.generated.avro.StringableRecord");
+        }
         (encoder).writeString(((URL) data.get(3)).toString());
+        if (data.get(4) == null) {
+            throw new NullPointerException("null value for (non-nullable) string field 'file' of record com.linkedin.avro.fastserde.generated.avro.StringableRecord");
+        }
         (encoder).writeString(((File) data.get(4)).toString());
     }
 
@@ -103,6 +118,9 @@ public class StringableRecord_SpecificSerializer_842267318
     public void serializeStringableSubRecord0(StringableSubRecord data, Encoder encoder, DatumWriterCustomization customization)
         throws IOException
     {
+        if (data.get(0) == null) {
+            throw new NullPointerException("null value for (non-nullable) string field 'uriField' of record com.linkedin.avro.fastserde.generated.avro.StringableSubRecord");
+        }
         (encoder).writeString(((URI) data.get(0)).toString());
         serialize_StringableSubRecord0(data, (encoder), (customization));
     }

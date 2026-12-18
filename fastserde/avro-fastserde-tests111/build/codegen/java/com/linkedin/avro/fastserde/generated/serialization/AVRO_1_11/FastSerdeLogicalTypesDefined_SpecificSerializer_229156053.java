@@ -33,6 +33,9 @@ public class FastSerdeLogicalTypesDefined_SpecificSerializer_229156053
     public void serializeFastSerdeLogicalTypesDefined0(FastSerdeLogicalTypesDefined data, Encoder encoder, DatumWriterCustomization customization)
         throws IOException
     {
+        if (data.get(0) == null) {
+            throw new NullPointerException("null value for (non-nullable) int field 'timeMillisField' of record com.linkedin.avro.fastserde.generated.avro.FastSerdeLogicalTypesDefined");
+        }
         Object convertedValue0 = data.get(0);
         convertedValue0 = Conversions.convertToRawType(convertedValue0, this.logicalTypeSchema__419105534, this.logicalTypeSchema__419105534 .getLogicalType(), this.conversion_time_millis);
         (encoder).writeInt(((Integer) convertedValue0));
@@ -43,6 +46,9 @@ public class FastSerdeLogicalTypesDefined_SpecificSerializer_229156053
     private void serialize_FastSerdeLogicalTypesDefined0(FastSerdeLogicalTypesDefined data, Encoder encoder, DatumWriterCustomization customization)
         throws IOException
     {
+        if (data.get(1) == null) {
+            throw new NullPointerException("null value for (non-nullable) int field 'dateField' of record com.linkedin.avro.fastserde.generated.avro.FastSerdeLogicalTypesDefined");
+        }
         Object convertedValue1 = data.get(1);
         convertedValue1 = Conversions.convertToRawType(convertedValue1, this.logicalTypeSchema__59052268, this.logicalTypeSchema__59052268 .getLogicalType(), this.conversion_date);
         (encoder).writeInt(((Integer) convertedValue1));
